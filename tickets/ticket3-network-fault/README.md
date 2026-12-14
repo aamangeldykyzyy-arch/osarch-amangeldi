@@ -87,7 +87,7 @@ Method on both machines: check from the bottom up - interface → address → ga
  
 ### Reproduction by another person
  
-A classmate, Azat Zhansaya, reproduced both faults and both fixes on her own virtual machines (Windows and Ubuntu 26.04, VMware NAT, network 192.168.100.0/24 — not my machines or my network), following this README. Both faults appeared as described, both fixes worked and survived a reboot, and she did not get stuck on anything in the README. Her review and her command outputs are in [review/](review/feedback-from-zhansaya.md). From her feedback I added the notes above on 192.0.2.53, on Windows replacing the static DNS, and on relative and absolute links.
+A classmate, Azat Zhansaya, reproduced both faults and both fixes on her own virtual machines (Windows and Ubuntu 26.04, VMware NAT, network 192.168.100.0/24 which is not my machines or my network), following this README. Both faults appeared as described, both fixes worked and survived a reboot, and she did not get stuck on anything in the README. Her review and her command outputs are in [review/](review/feedback-from-zhansaya.md). From her feedback I added the notes above on 192.0.2.53, on Windows replacing the static DNS, and on relative and absolute links.
  
 ### Which shell made the search easier, and why
  
