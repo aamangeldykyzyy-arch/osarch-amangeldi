@@ -1,0 +1,1 @@
+lrwxrwxrwx 1 root root 37 Dec 10 17:39 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
