@@ -1,5 +1,5 @@
 [transcript-windows.md](https://github.com/user-attachments/files/36322066/transcript-windows.md)
-# Transcript — Windows VM (CMD)
+# Transcript Windows VM (CMD)
 
 - Machine (`hostname`): DESKTOP-SGCK69I (VMware guest `lab02-win11`, Windows 11 Enterprise Evaluation)
 - Date: 10.12.2026
@@ -29,7 +29,7 @@
 | (22:35) `netsh interface ipv4 show dnsservers name="Ethernet0"` | "configured through DHCP: 192.168.245.2" | `DNS servers configured through DHCP: 192.168.245.2` (win-12) | the wrong static server is gone; the correct one comes from DHCP |
 | (22:35) `ping google.com` | resolves to 142.x.x.x and replies | `google.com [142.251.110.113]`, 4/4 replies (win-13) | names work again |
 | (22:36) `nslookup google.com` | an answer from 192.168.245.2, no timeouts | `Address: 192.168.245.2`, `google.com → 142.251.110.138` (win-14) | the correct DNS server is used |
-| (22:36) `curl -I https://www.google.com` | `HTTP 200 OK` | `HTTP/1.1 200 OK` (win-15) | a real web page loads — what the intern called "the internet" works |
+| (22:36) `curl -I https://www.google.com` | `HTTP 200 OK` | `HTTP/1.1 200 OK` (win-15) | a real web page loads what the intern called "the internet" works |
 | (~22:37) `shutdown /r /t 0` | the VM restarts | the VM restarted (boot time 22:38:19, see win-18) | now checking that the fix survives a reboot |
 
 ## After reboot
