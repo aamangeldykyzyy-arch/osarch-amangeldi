@@ -1,0 +1,83 @@
+# Proves: the Linux fault from the friend's README (/etc/resolv.conf replaced by a plain file pointing to 192.0.2.53) appears as described, and restoring the systemd-resolved link fixes it, including after a reboot.
+# Reproduced by Azat Zhansaya on her own Ubuntu 26.04 VM (lab01, ens33, 192.168.100.130, VMware NAT), over SSH from the host, Dec 14 2026.
+# The login banner is omitted and the curl output is cut to its first line; everything else is as printed.
+# Note: I knew the cause in advance because I broke the machine myself.
+
+PS C:\Users\User> ssh zhansaya@192.168.100.130
+ssh: connect to host 192.168.100.130 port 22: Connection timed out
+(first attempt right after the VM was started; the second attempt below worked)
+
+zhansaya@lab01:~$ ls -l /etc/resolv.conf
+lrwxrwxrwx 1 root root 39 Aug 26 04:46 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+zhansaya@lab01:~$ ping -c 3 google.com
+64 bytes from lu-in-f102.1e100.net (74.125.131.102): icmp_seq=1 ttl=128 time=101 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+
+--- fault ---
+zhansaya@lab01:~$ sudo rm /etc/resolv.conf
+echo "nameserver 192.0.2.53" | sudo tee /etc/resolv.conf
+nameserver 192.0.2.53
+
+--- diagnosis ---
+zhansaya@lab01:~$ ip addr   (ens33)
+    inet 192.168.100.130/24 metric 100 brd 192.168.100.255 scope global dynamic ens33
+zhansaya@lab01:~$ ip route
+default via 192.168.100.2 dev ens33 proto dhcp src 192.168.100.130 metric 100
+192.168.100.0/24 dev ens33 proto kernel scope link src 192.168.100.130 metric 100
+192.168.100.2 dev ens33 proto dhcp scope link src 192.168.100.130 metric 100
+(my mistake: a placeholder "<ваш шлюз>" was left in a ping command and bash printed:)
+-bash: syntax error near unexpected token `newline'
+zhansaya@lab01:~$ ping -c 3 8.8.8.8
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+zhansaya@lab01:~$ ping -c 3 google.com
+ping: google.com: Temporary failure in name resolution
+zhansaya@lab01:~$ ls -l /etc/resolv.conf
+-rw-r--r-- 1 root root 22 Dec 14 07:19 /etc/resolv.conf
+zhansaya@lab01:~$ cat /etc/resolv.conf
+nameserver 192.0.2.53
+zhansaya@lab01:~$ resolvectl status
+Global
+  resolv.conf mode: foreign
+Link 2 (ens33)
+Current DNS Server: 192.168.100.2
+       DNS Servers: 192.168.100.2
+zhansaya@lab01:~$ resolvectl query google.com
+google.com: 74.125.131.102                     -- link: ens33
+            (further IPv4 and IPv6 addresses)
+-- Data from: network
+
+--- fix ---
+zhansaya@lab01:~$ ping -c 3 192.168.100.2
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 0.588/0.892/1.480/0.415 ms
+zhansaya@lab01:~$ sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+zhansaya@lab01:~$ sudo systemctl restart systemd-resolved
+zhansaya@lab01:~$ ls -l /etc/resolv.conf
+lrwxrwxrwx 1 root root 37 Dec 14 07:20 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
+zhansaya@lab01:~$ resolvectl status
+Global
+  resolv.conf mode: stub
+Link 2 (ens33)
+       DNS Servers: 192.168.100.2
+zhansaya@lab01:~$ ping -c 3 google.com
+64 bytes from lu-in-f101.1e100.net (74.125.131.101): icmp_seq=1 ttl=128 time=92.1 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+zhansaya@lab01:~$ curl -sI https://www.google.com | head -1
+HTTP/2 200
+(the real run printed the full header block; only the first line is kept here)
+zhansaya@lab01:~$ sudo reboot
+Connection to 192.168.100.130 closed by remote host.
+
+--- after the reboot ---
+zhansaya@lab01:~$ ls -l /etc/resolv.conf
+lrwxrwxrwx 1 root root 37 Dec 14 07:20 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
+zhansaya@lab01:~$ resolvectl status
+Global
+  resolv.conf mode: stub
+Link 2 (ens33)
+Current DNS Server: 192.168.100.2
+       DNS Servers: 192.168.100.2
+zhansaya@lab01:~$ ping -c 3 google.com
+64 bytes from lu-in-f102.1e100.net (74.125.131.102): icmp_seq=1 ttl=128 time=91.8 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2007ms
+rtt min/avg/max/mdev = 91.758/94.954/99.448/3.270 ms

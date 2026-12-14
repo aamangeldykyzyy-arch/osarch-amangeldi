@@ -1,0 +1,119 @@
+# Proves: the Windows fault from the friend's README (static DNS 192.0.2.53) appears as described, and returning DNS to DHCP fixes it, including after a reboot.
+# Reproduced by Azat Zhansaya on her own Windows VM (Ethernet0, 192.168.100.141, VMware NAT), CMD as administrator, Dec 14 2026.
+# ipconfig output is shortened to the relevant lines; everything else is as printed.
+# Note: I knew the cause in advance because I broke the machine myself.
+
+C:\Windows\System32>netsh interface show interface
+
+Admin State    State          Type             Interface Name
+-------------------------------------------------------------------------
+Enabled        Connected      Dedicated        Ethernet0
+
+--- baseline (healthy) ---
+C:\Windows\System32>ipconfig /all   (Ethernet0, relevant lines)
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.100.141(Preferred)
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+
+C:\Windows\System32>ping google.com
+Pinging google.com [74.125.131.139] with 32 bytes of data:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 95ms, Maximum = 97ms, Average = 96ms
+
+--- my mistake: two DNS fault commands in a row ---
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" static 192.168.100.250
+The configured DNS server is incorrect or does not exist.
+
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" dhcp
+
+--- (the friend's fault command, then the other command overwrote it) ---
+C:\Windows\System32>netsh interface ipv4 set dnsservers name="Ethernet0" source=static address=192.0.2.53 validate=no
+
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" static 192.168.100.250
+The configured DNS server is incorrect or does not exist.
+
+C:\Windows\System32>netsh interface ipv4 show dnsservers name="Ethernet0"
+Configuration for interface "Ethernet0"
+    Statically Configured DNS Servers:    192.168.100.250
+    Register with which suffix:           Primary only
+(Windows keeps one static DNS per adapter: the second command overwrote the first.)
+
+--- back to the clean state ---
+C:\Windows\System32>netsh interface ipv4 set dnsservers name="Ethernet0" source=dhcp
+
+C:\Windows\System32>ipconfig /flushdns
+Successfully flushed the DNS Resolver Cache.
+
+C:\Windows\System32>netsh interface ipv4 show dnsservers name="Ethernet0"
+Configuration for interface "Ethernet0"
+    DNS servers configured through DHCP:  192.168.100.2
+    Register with which suffix:           Primary only
+
+--- the friend's fault, applied alone ---
+C:\Windows\System32>netsh interface ipv4 set dnsservers name="Ethernet0" source=static address=192.0.2.53 validate=no
+
+C:\Windows\System32>netsh interface ipv4 show dnsservers name="Ethernet0"
+Configuration for interface "Ethernet0"
+    Statically Configured DNS Servers:    192.0.2.53
+    Register with which suffix:           Primary only
+
+C:\Windows\System32>ipconfig /all   (Ethernet0, relevant lines)
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.100.141(Preferred)
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DNS Servers . . . . . . . . . . . : 192.0.2.53
+
+--- diagnosis ---
+C:\Windows\System32>ping 192.168.100.2
+Reply from 192.168.100.2: bytes=32 time<1ms TTL=128 (x2), time=1ms (x2)
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\Windows\System32>ping 8.8.8.8
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 85ms, Maximum = 115ms, Average = 97ms
+
+C:\Windows\System32>ping google.com
+Ping request could not find host google.com. Please check the name and try again.
+
+C:\Windows\System32>nslookup google.com
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  192.0.2.53
+
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to UnKnown timed-out
+
+C:\Windows\System32>nslookup google.com 8.8.8.8
+Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    google.com
+Addresses:  (IPv6 addresses and 142.251.38.110)
+
+C:\Windows\System32>nslookup google.com 192.168.100.2
+Server:  UnKnown
+Address:  192.168.100.2
+
+Name:    google.com.localdomain
+Address:  74.125.131.138
+
+--- fix: DNS back to DHCP (command output of this step was not captured), then reboot ---
+--- after the reboot (new lease at 12:12:49 PM) ---
+C:\Windows\System32>ipconfig /all   (Ethernet0, relevant lines)
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.100.141(Preferred)
+   Lease Obtained. . . . . . . . . . : Monday, December 14, 2026 12:12:49 PM
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+
+C:\Windows\System32>ping google.com
+Pinging google.com [74.125.131.113] with 32 bytes of data:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 96ms, Maximum = 180ms, Average = 130ms
