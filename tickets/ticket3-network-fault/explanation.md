@@ -1,3 +1,3 @@
-# What went wrong — for Madina
+# What went wrong (for Madina)
 
 Over the weekend a setting on both new computers was changed so that, to find websites and the shared folder by name, they asked a wrong "address book" that never answers - the computers were still connected, they just could not look up where anything was. Your computer was not changed, which is why everything worked for you, while the intern saw the folder and websites fail and assumed the whole internet was down. I set both computers back to the office's correct address book, checked that websites open again, and restarted them to make sure the fix stays in place.
