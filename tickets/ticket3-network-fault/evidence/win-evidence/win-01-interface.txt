@@ -1,5 +1,0 @@
-
-Admin State    State          Type             Interface Name
--------------------------------------------------------------------------
-Enabled        Connected      Dedicated        Ethernet0
-
