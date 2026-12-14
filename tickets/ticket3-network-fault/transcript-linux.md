@@ -1,4 +1,4 @@
-# Transcript — Linux VM (bash)
+# Transcript Linux VM (bash)
 
 - Machine (`hostname`): lab01 (VMware guest `lab01`, Ubuntu 26.04.1 LTS Server)
 - Date: 10.12.2026
