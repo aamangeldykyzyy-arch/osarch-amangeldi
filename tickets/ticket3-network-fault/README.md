@@ -102,7 +102,7 @@ Non-technical explanation for Madina: [explanation.md](explanation.md)
 Every file in `evidence/` is listed below with what it proves. All command output was saved as text while I worked (`> file & type file` in CMD, `| tee file` in bash); the only picture is the screenshot of the fault script's message, which was on screen for a moment and could not be saved as text.
 
 **Windows** (times from the VM clock, UTC+6)
-- [evidence/win-00-fault-applied.png](evidence/win-00-fault-applied.png) - the random fault script ran on this machine (code W-345)
+- [evidence/win-00-fault-applied.png](evidence/win-evidence/00-fault-applied.png) - the random fault script ran on this machine (code W-345)
 - [evidence/win-01-interface.txt](evidence/win-01-interface.txt) - the adapter Ethernet0 is enabled and connected (adapter ruled out)
 - [evidence/win-02-ipconfig.txt](evidence/win-02-ipconfig.txt) - address and gateway from DHCP are fine; DNS server 192.0.2.53 is out of place
 - [evidence/win-03-ping-loopback.txt](evidence/win-03-ping-loopback.txt) - the TCP/IP stack works
