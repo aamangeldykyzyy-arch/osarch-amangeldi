@@ -1,0 +1,5 @@
+
+Configuration for interface "Ethernet0"
+    Statically Configured DNS Servers:    192.0.2.53
+    Register with which suffix:           Primary only
+

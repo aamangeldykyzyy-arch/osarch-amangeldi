@@ -1,0 +1,5 @@
+ prompt $T$S$P$G
+  netsh interface ipv4 show dnsservers name="Ethernet0" > C:\evidence\win-16-after-reboot-dns.txt & type C:\evidence\win-16-after-reboot-dns.txt
+ping google.com > C:\evidence\win-17-after-reboot-ping.txt & type C:\evidence\win-17-after-reboot-ping.txt
+ systeminfo | find "System Boot Time" > C:\evidence\win-18-boot-time.txt & type C:\evidence\win-18-boot-time.txt
+ doskey /history > C:\evidence\win-history.txt
