@@ -1,138 +1,0 @@
-Script started on 2026-12-10 17:12:59+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="160" LINES="50"]
-[?2004hayaulym@lab01:~$ PS!="[K''[']'[C[1@\[1@t[C '\'u'@'\'h':'\'w'\'$' '[C
-[?2004lPS!=[\t] \u@\h:\w\$ : command not found
-[?2004hayaulym@lab01:~$ 1[KPS1='[t[K\t] \u@\h:\w\$ '
-[?2004l[?2004h[17:15:05] ayaulym@lab01:~$ sudi[Ko journalist _CON[KMM+[K=sudo --no-pager | grep t3-linux | tee [K ~/evidence/linux-00-fault-applied.txt[1P[1P[1P[C[1P[1@l[1@c[1@t[1@l[C[1@ [1P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
-[?2004l[sudo: authenticate] Password: *********         
-Dec 10 17:10:02 lab01 sudo[2245]: ayaulym : TTY=/dev/tty1 ; PWD=/home/ayaulym ; USER=root ; COMMAND=/usr/bin/bash t3-linux.sh
-[?2004h[17:18:04] ayaulym@lab01:~$ hostname
-[?2004llab01
-[?2004h[17:18:15] ayaulym@lab01:~$  ip -br link | tee ~/evidence/linux-01-link.txt
-[?2004llo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
-ens33            UP             00:0c:29:1b:18:96 <BROADCAST,MULTICAST,UP,LOWER_UP> 
-[?2004h[17:19:29] ayaulym@lab01:~$ ip -br addr | tee ~evidence/linux-02-addr.txt
-[?2004l'~evidence/linux-02-addr.txt': No such file or directory (os error 2)
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-ens33            UP             192.168.245.129/24 metric 100 fe80::20c:29ff:fe1b:1896/64 
-[?2004h[17:20:22] ayaulym@lab01:~$ ip[Kp -br addr | tee ~/evidence/linux-02-addr.txt
-[?2004llo               UNKNOWN        127.0.0.1/8 ::1/128 
-ens33            UP             192.168.245.129/24 metric 100 fe80::20c:29ff:fe1b:1896/64 
-[?2004h[17:22:48] ayaulym@lab01:~$ ip route | tee ~/evidence/linux-03-route.txt
-[?2004ldefault via 192.168.245.2 dev ens33 proto dhcp src 192.168.245.129 metric 100 
-192.168.245.0/24 dev ens33 proto kernel scope link src 192.168.245.129 metric 100 
-192.168.245.2 dev ens33 proto dhcp scope link src 192.168.245.129 metric 100 
-[?2004h[17:23:39] ayaulym@lab01:~$ p;[King -c 4 192.168.245.2 | tee ~/evidence/k[Klinux-04-ping-gateaway.txt
-[?2004lPING 192.168.245.2 (192.168.245.2) 56(84) bytes of data.
-64 bytes from 192.168.245.2: icmp_seq=1 ttl=128 time=0.975 ms
-64 bytes from 192.168.245.2: icmp_seq=2 ttl=128 time=0.269 ms
-64 bytes from 192.168.245.2: icmp_seq=3 ttl=128 time=0.278 ms
-64 bytes from 192.168.245.2: icmp_seq=4 ttl=128 time=0.491 ms
-
---- 192.168.245.2 ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3199ms
-rtt min/avg/max/mdev = 0.269/0.503/0.975/0.286 ms
-[?2004h[17:25:42] ayaulym@lab01:~$ ping -c 4 8.8.8.8 | tee ~/evidence/linux--[K05-ping-internet-ip.txt
-[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=202 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=154 ms
-64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=85.3 ms
-64 bytes from 8.8.8.8: icmp_seq=4 ttl=128 time=86.6 ms
-
---- 8.8.8.8 ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3004ms
-rtt min/avg/max/mdev = 85.335/132.109/202.234/49.149 ms
-[?2004h[17:26:44] ayaulym@lab01:~$ ping -c 4 google,[K.com 2>&1 | tee ~/evidence/linux-06-ping-name.txt
-[?2004lping: google.com: Temporary failure in name resolution
-[?2004h[17:28:45] ayaulym@lab01:~$ ls -l /etc/resi[Kolv.conf | tee ~/evidence/linux-07/resolvconf-ls.txt
-[?2004l/home/ayaulym/evidence/linux-07/resolvconf-ls.txt: No such file or directory (os error 2)
--rw-r--r-- 1 root root 22 Dec 10 17:10 /etc/resolv.conf
-[?2004h[17:30:10] ayaulym@lab01:~$ ls -1l[K[Kl /etc/resolv.conf | y[Ktee ~/evidence/linux-07-resolvconf-ls.txt
-[?2004l-rw-r--r-- 1 root root 22 Dec 10 17:10 /etc/resolv.conf
-[?2004h[17:32:52] ayaulym@lab01:~$  cat /etc/resolv,conf | tee ~/evidence/linux-08-resolvconf-cat-txt[1P[1@.[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1P[1@.[C[C[C
-[?2004lnameserver 192.0.2.53
-[?2004h[17:34:27] ayaulym@lab01:~$ resolvctl[K[K[K[Kvectl status | tee ~/evidence/linux-09-resolve-status.txt
-[?2004lGlobal
-         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
-  resolv.conf mode: foreign
-Current DNS Server: 192.0.2.53
-       DNS Servers: 192.0.2.53
-
-Link 2 (ens33)
-    Current Scopes: DNS
-         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
-Current DNS Server: 192.168.245.2
-       DNS Servers: 192.168.245.2
-     Default Route: yes
-[?2004h[17:35:53] ayaulym@lab01:~$ resolvectl query google.com 2>&1 | tee ~/evidence/linux-10-resolvectl-query.txt
-[?2004lgoogle.com: 142.251.20.102                                  -- link: ens33
-            142.251.20.138                                  -- link: ens33
-            142.251.20.101                                  -- link: ens33
-            142.251.20.100                                  -- link: ens33
-            142.251.20.113                                  -- link: ens33
-            142.251.20.139                                  -- link: ens33
-            2a00:1450:4001:c25::8b                          -- link: ens33
-            2a00:1450:4001:c25::64                          -- link: ens33
-            2a00:1450:4001:c25::65                          -- link: ens33
-            2a00:1450:4001:c25::66                          -- link: ens33
-
--- Information acquired via protocol DNS in 340.2ms.
--- Data is authenticated: no; Data was acquired via local or encrypted transport: no
--- Data from: network
-[?2004h[17:37:21] ayaulym@lab01:~$ sudi[Ko ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-[?2004l[sudo: authenticate] Password: *********         
-[?2004h[17:39:30] ayaulym@lab01:~$ sod[K[Kudo systemctl restart systemd-resolved
-[?2004l[?2004h[17:40:00] ayaulym@lab01:~$ ls -l /etc/resolv.conf | tee ~/evidence/linux-11-resolvconf-fixed-ls.txt
-[?2004llrwxrwxrwx 1 root root 37 Dec 10 17:39 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
-[?2004h[17:40:48] ayaulym@lab01:~$ cta[K[Kat /etc/resolv.conf | gre[[Kp nameserver | tee ~/evidence/linux-12-resolve[Kconf-fixed-cat.txt
-[?2004lnameserver 127.0.0.53
-[?2004h[17:42:14] ayaulym@lab01:~$ resolvectl sat[K[Ktatus | txt[K[Kee ~/evidence/linux-13-resolvectl-fixed.tt[Kxt
-[?2004lGlobal
-         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
-  resolv.conf mode: stub
-
-Link 2 (ens33)
-    Current Scopes: DNS
-         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
-       DNS Servers: 192.168.245.2
-     Default Route: yes
-[?2004h[17:43:16] ayaulym@lab01:~$ ping -c 4 google.com 2>&1 [K | tee ~/evidence/linuz[Kx-14-ping-name-fixed.txt
-[?2004lPING google.com (142.251.20.139) 56(84) bytes of data.
-64 bytes from bx-in-f139.1e100.net (142.251.20.139): icmp_seq=1 ttl=128 time=95.7 ms
-64 bytes from bx-in-f139.1e100.net (142.251.20.139): icmp_seq=2 ttl=128 time=92.6 ms
-64 bytes from bx-in-f139.1e100.net (142.251.20.139): icmp_seq=3 ttl=128 time=152 ms
-
---- google.com ping statistics ---
-4 packets transmitted, 3 received, 25% packet loss, time 3005ms
-rtt min/avg/max/mdev = 92.572/113.556/152.428/27.515 ms
-[?2004h[17:44:18] ayaulym@lab01:~$ curl -sl https://www.google.com | heag[Kd -n 1 | tee ~/evidence/linux-15-curl-fixed.tt[Kxt
-[?2004l<!doctype html><html itemscope="" itemtype="http://schema.org/WebPage" lang="kk"><head><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><meta content="/images/branding/googleg/1x/googleg_standard_color_128dp.png" itemprop="image"><title>Google</title><script nonce="Em4f0fGNLiRbPxVz3mKSTQ">(function(){var _g={kEI:'MOUaa-vzFqLWxc8Puqev6AE',kEXPI:'0,4334963,78219,266577,283630,5236694,13600,271,33,142,212,418,99,5989975,30819294,25446227,176151,200568,67018,75714,12011,17,22486,3027,16,779,74077,2,147,15167,25827,14329,3,24811,56218,21024268,3,33894,6506329,6,8302,14172,2538,14015,1647,3,784,863,3,448,3417,1091,359,816,1748,2,43,526,413,1613,61,3,711,45,54209,19032518,1,529043,263280,426102,3,272985,9,63435,24890,1109,4895,37490,5,7854,4,4988,5,3797,15007,14883,3094,4,4585,911,5834,52412,4,1488,2045,6278,8672,4,26,149,129,757,5,58,4,624,7358,4,426,4,8546,5,51,6,1278,4246,5,12131,1,3768,5,6302,3527,4,131,4,3339,4,2103,2,380,4,69,5,312,11858,4,1006,5,7851,2879,5,1253,5,653,4,10856,1,563,5,897,247,4,6134,4,13134,3826,4,1566,203,4,2828,1995,4,2047,4,1478,4,2983,4,2698,4,5511,1922,5,2587,7,7256,236,11578,4,6810,6978,4,9154,529,4047,4,512,4,1410,46,5292,4,7508,5,7915,1361,4658,4,1225,4,1832,4,442,4,3352,5,5038,512,1143,4,978,4,2346,3,2,2,2,2725,2512,7487,4,1254,59,4,1033,3982,152,2778,5,2,2,2,2074,1461,5,13,4,1345,4,2716,4,27,5,1558,4,5057,4,297,4,344,4,1989,5,35,73,3233,5,2,670,4,155,1693,9,3056,67,4,2730,4,933,4166,4,560,5,878,4,67,5,996,3209,909,3029,4,214,1403,4370,462,4,210,334,5,2841,4,1252,1776,497,667,4,4306,4,1939,1246,4,126,4,99,4,175,2565,13,4,15,5051,4,5800,4,1182,2077,4,537,4,2,41,4,1649,5,251,5,1240,4,1881,4,394,4,359,200,4,1820,4,6282,4,195,2443,5,2230,1461,4,12,88,32,4,479,4,671,4,3553,2328,4,2790,4,439,382,1,2,106,85,4,3509,36,622,4,497,4,522,2471,3,1195,1126,5,682,4,96,5,1917,5,209,167,7357,2571,250,4,1132,1944,906,11,4,17,33,5,5,1,68,4,1060,2,2501,4,248,1029,5,457,692,1873,2023,7,4,71,4,1456,1844,5,413,3,2,2,2,1180,4,724,871,4,471,98,5,3454,754,492,4135,4,2,1692,4,1718,2087,4,432,270,28,4,257,4,1706,4,439,4,473,7,80,4,5,21,249,4,266,4,91,4,1181,682,4,3497,4,164,2,293,7,297,5,38,222,4,815,3,60,1,306,4,1309,1,3,4009,4,1589,500,258,4,1282,2194,5,562,3,2,2,2,142,128,5,1443,3,3071,536,4,1209,4,605,4,4,440,743,45,391,3,2,2,2,110,4,1300,6,138,4,442,4,115,4,24,1578,89,4,160,7,77,3,2,2,2,87,4,244,3,26,727,772,4,557,4,33,321,1672,4,277,4,45,4,2,1183,1,2,2052,4,266,751,4,51,8,1278,4,3,1947,928,520,5,22,5,489,3,327,4,193,227,5,49,5,13,5,1077,1527,144,4,2,89,1063,6,36,5667,4,86,5,293,23,104,4,9,5,1988,337,4,1731,643,4,170,4,22,4,1800,117,4,593,5,119,1891,635,4,1053,4,188,4,10,4,317,4,419,4,1349,2199,6,4,132,1049,1446,20,135,509,518,46,760,4,478,5,28,29,4,272,1623,2,1974,394,19,30,17,4,94,1,51,3,203,5,981,4,432,4,246,1404,183,4,495,4,1850,84,4,741,94,1932,39,3,164,51,3,2,2,2,16,4,281,830,38,5,2,519,2693,449,4,383,4,107,289,4,11,4,660,11,10,5,221,4,874,684,4,1475,4,8,4,8,4,605,135,640,445,4,2,549,5,822,1,3834,58,94,4,187,692,854,1421,585,4,251,246,2,442,4,1094,4,160,5,1,2,151,1,2,150,5,268,1,2,75,8,543,5,2,112,249,4,195,4,426,144,3,2,2,2,130,1393,584,1487,554,242,725,533,5,478,544,73,39,194,518,1794,4,3,4,3,4,64,5,181,4,719,36,4,199,1,381,241,4,270,530,4,6,4,170,927,4,455,5,204,2,3,2,2,2,261,653,3,2,2,2,17,5,4,44,80,173,4,49,4,2,757,4,372,365,4,113,4,49,47,1006,954,239,5,207,5,122,4,336,5,24,248,678,4,831,4,93,3,2,2,2,77,4,1294,114,4,938,8,76,3,2,2,2,262,4,800,7,1,321,4,5,636,1,2,494,78,4,170,102,41,4,753,84,4,134,4,267,2917,342,4,389,293,275,3,258,163,60,481,4,174,4,24,173,76,4,1,76,4,46,6,2,5,71,260,117,135,4,263,4,2,433,41,4,53,5,589,186,6,112,4,500,90,38,123,1340,4,60,99,4,2,3,650,251,4,123,4,338,434,5,1070,3,1233,859,243,327,4,52,176,198,46,24,4,4,163,277,143,5,4,1731,161,4,181,4,67,4,372,1094,4,110,4,16,453,4,1088,1041,5,2,797,321,4,181,99,5,43,5,2,48,123,207,4,121,458,420,33,4,12,380,3,20,4,4,198,4,2,8,8,19,4,580,848,475,4,4,239,8,4,321,4,715,2112,4,80,3,457,1209,5,1,5,108,4,135,5,1,3,814,427,2,434,1032,51,298,4,586,6,215,602,15,396,139,136,18,4,26,14,2,280,420,948,30,4,26,45,680,5,980,390,1557,783,415,735,4,110,1614,644,6,3,1,256,1039,4,188,4,94,4,63,6,24,8,7,41,4,1115,5,2,224,4,108,395,48,16,5,24,4,2,723,9,226,514,374,17,5,95,30,4,15,80,4,2,161,24,43,1,2,110,354,4,59,5,105,4,6,212,4,7,35,4,2,384,4,327,99,186,5,11,134,9,288,12,205,14,4,2,30,4,549,1,4,367,541,225,58,1660,112,59,4,46,3,475,175,221,58,4,179,614,46,12,86,193,4,4,67,59,1,3,155,4,66,1094,5,2,749,301,393,491,858,2,134,472,315,50,2,3,2,2,2,390,4,16,39,410,4,10,17,240,279,38,273,1140,95,239,987,6,230,6,149,927,1321,375,4,5,12,4,1119,4813,1228544,3,282727,1,78932,2,20265,2,7,188881,3,1,24087,7836,4,584883,10,2',kBL:'FmQo',kOPI:89978449};(function(){var a;((a=window.google)==null?0:a.stvsc)?google.kEI=_g.kEI:window.google=_g;}).call(this);})();(function(){google.sn='webhp';google.kHL='kk';google.usb=true;})();(function(){
-[?2004h[17:45:20] ayaulym@lab01:~$ curl -sI https://www.google.com | head -n 1 
-[?2004lHTTP/2 200 
-[?2004h[17:46:35] ayaulym@lab01:~$ curl -sI https://www.gog[Kogle.com |  heaf[Kd -n 1 | tee ~/evidence/linux/[K-15-curl-fixed.txt
-[?2004lHTTP/2 200 
-[?2004h[17:47:50] ayaulym@lab01:~$ exit
-[?2004lexit
-
-Script done on 2026-12-10 17:48:20+00:00 [COMMAND_EXIT_CODE="0"]
-Script started on 2026-12-10 17:49:43+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="160" LINES="50"]
-[?2004hayaulym@lab01:~$ PS1='[\\\[K[Kt] \u@\h:\w\$ '
-[?2004l[?2004h[17:50:31] ayaulym@lab01:~$ uptime -s | tee ~/evidence/linux-16-boot-time.txt
-[?2004l2026-12-10 17:48:45
-[?2004h[17:51:07] ayaulym@lab01:~$ ls -l /etc//[Kresolvconf[K[K[K[K.conf/ | tee ~/evidence/linux-17-after-e[Kreboot-resolvconf.txt
-[?2004lls: cannot access '/etc/resolv.conf/': Not a directory
-[?2004h[17:52:09] ayaulym@lab01:~$ ls -l /etc,[K/resolv,[K.conf | tee ~/evidence/linux-17-after-reboot-resolvconf.txt
-[?2004llrwxrwxrwx 1 root root 37 Dec 10 17:39 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
-[?2004h[17:53:22] ayaulym@lab01:~$ pinf[Kg -c 4 google.com 2>&1 | tee ~/evidence/linux/[K-18-afe[Kter-reboot-ping.txt
-[?2004lPING google.com (142.251.110.113) 56(84) bytes of data.
-64 bytes from bz-in-f113.1e100.net (142.251.110.113): icmp_seq=1 ttl=128 time=88.4 ms
-64 bytes from bz-in-f113.1e100.net (142.251.110.113): icmp_seq=2 ttl=128 time=88.3 ms
-64 bytes from bz-in-f113.1e100.net (142.251.110.113): icmp_seq=3 ttl=128 time=93.7 ms
-64 bytes from bz-in-f113.1e100.net (142.251.110.113): icmp_seq=4 ttl=128 time=91.5 ms
-
---- google.com ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3006ms
-rtt min/avg/max/mdev = 88.281/90.459/93.708/2.270 ms
-[?2004h[17:54:26] ayaulym@lab01:~$ exit
-[?2004lexit
-
-Script done on 2026-12-10 18:06:10+00:00 [COMMAND_EXIT_CODE="0"]

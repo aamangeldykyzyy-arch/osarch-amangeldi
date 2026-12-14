@@ -1,2 +1,0 @@
-
-Dec 10 17:10:02 lab01 sudo[2245]: ayaulym : TTY=/dev/tty1 ; PWD=/home/ayaulym ; USER=root ; COMMAND=/usr/bin/bash t3-linux.sh
