@@ -1,0 +1,137 @@
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+* * * * * /home/ayaulym/tool.sh disk >> /home/ayaulym/disk.log 2>&1
+Fri Dec 25 03:53:32 PM UTC 2026
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.3M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  5.5G  5.2G  52% /
+tmpfs                              798M     0  798M   0% /dev/shm
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs                              798M     0  798M   0% /tmp
+/dev/sda2                          2.0G  101M  1.7G   6% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.4M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  5.5G  5.2G  52% /
+tmpfs                              798M     0  798M   0% /dev/shm
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs                              798M     0  798M   0% /tmp
+/dev/sda2                          2.0G  101M  1.7G   6% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.4M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  6.1G  4.6G  58% /
+tmpfs                              798M     0  798M   0% /dev/shm
+tmpfs                              798M     0  798M   0% /tmp
+/dev/sda2                          2.0G  128M  1.7G   7% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.4M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  5.9G  4.9G  55% /
+tmpfs                              798M     0  798M   0% /dev/shm
+tmpfs                              798M     0  798M   0% /tmp
+/dev/sda2                          2.0G  188M  1.7G  11% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+
+
+LastRunTime        : 12/25/2026 11:26:23 PM
+LastTaskResult     : 0
+NextRunTime        : 12/25/2026 11:27:22 PM
+NumberOfMissedRuns : 0
+TaskName           : Lab11-Disk
+TaskPath           : 
+PSComputerName     : 
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.54         34.37 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.54         34.37 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.32         34.60 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.32         34.60 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.32         34.59 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.32         34.59 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.33         34.59 FileSystem    C:\                                               WINDOWS\system32
+D                   7.66          0.00 FileSystem    D:\                                                               
+E                   0.02          1.97 FileSystem    E:\                                                               
+
+
+
+

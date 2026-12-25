@@ -1,0 +1,182 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261225222625
+Username: DESKTOP-SGCK69I\ayaulym
+RunAs User: DESKTOP-SGCK69I\ayaulym
+Configuration Name: 
+Machine: DESKTOP-SGCK69I (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4092
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\lab\evidence\session-windows.txt
+PS C:\lab\scripts> .\tool.ps1
+1) Disk usage
+2) Who is logged on
+3) Show one account and its groups
+4) Onboard a new employee
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.19         34.72 FileSystem    C:\                                                    lab\scripts
+D                   7.66          0.00 FileSystem    D:\
+E                   0.02          1.97 FileSystem    E:\
+
+
+PS C:\lab\scripts> .\tool.ps1 -Action Disk
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+C                  28.19         34.72 FileSystem    C:\                                                    lab\scripts
+D                   7.66          0.00 FileSystem    D:\
+E                   0.02          1.97 FileSystem    E:\
+
+
+PS C:\lab\scripts> .\tool.ps1 -Action Users
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>ayaulym               console             1  Active      none   12/25/2026 10:07 PM
+PS C:\lab\scripts> .\tool.ps1 -Action Check -UserName ayaulym
+User name                    ayaulym
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            10/26/2026 1:15:15 AM
+Password expires             Never
+Password changeable          10/26/2026 1:15:15 AM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   12/25/2026 10:07:20 PM
+
+Logon hours allowed          All
+
+Local Group Memberships      *Administrators
+Global Group memberships     *None
+The command completed successfully.
+
+PS C:\lab\scripts> Get-Help .\tool.ps1 -Examples
+Do you want to run Update-Help?
+The Update-Help cmdlet downloads the most current Help files for Windows PowerShell modules, and installs them on your computer. For more information about the Update-Help cmdlet, see https:/go.microsoft.com/fwlink/?LinkId=210614.
+&Yes  &No  &Suspend
+N
+
+NAME
+    C:\lab\scripts\tool.ps1
+
+SYNOPSIS
+    Small admin tool: disk usage, logged-on users, account check, onboarding.
+
+
+    -------------------------- EXAMPLE 1 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Disk
+
+    Shows disk usage.
+
+
+
+
+    -------------------------- EXAMPLE 2 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+
+    Shows one account and its groups.
+
+
+
+
+    -------------------------- EXAMPLE 3 --------------------------
+
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+
+    Creates the account. Run PowerShell as Administrator.
+
+
+
+
+
+
+
+PS C:\lab\scripts> >>.\tool.ps1 -Action Dsk; $LASTEXITCODE
+>> : The term '>>' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ >>.\tool.ps1 -Action Dsk; $LASTEXITCODE
++ ~~
+    + CategoryInfo          : ObjectNotFound: (>>:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+>> : The term '>>' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ >>.\tool.ps1 -Action Dsk; $LASTEXITCODE
++ ~~
+    + CategoryInfo          : ObjectNotFound: (>>:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+0
+PS C:\lab\scripts> .\tool.ps1 -Action Dsk; $LASTEXITCODE
+>> TerminatingError(Resolve-Action): "Cannot validate argument on parameter 'Action'. The argument "Dsk" does not belong to the set "Disk,Users,Check,NewUser" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again."
+tool.ps1: 'Dsk' is not an entry. Use Disk, Users, Check or NewUser.
+2
+PS C:\lab\scripts> .\tool.ps1 -Action Check; $LASTEXITCODE
+tool.ps1: give a user name, for example: tool.ps1 -Action Check -UserName dabenova
+2
+PS C:\lab\scripts> .\tool.ps1 -Action Check -UserName 'Dana Abenova'; $LASTEXITCODE
+tool.ps1: user name must be 3-16 lowercase letters or digits, got 'Dana Abenova'
+2
+PS C:\lab\scripts> .\tool.ps1 -Action Check -UserName dabenova
+tool.ps1: account 'dabenova' does not exist
+PS C:\lab\scripts> .\tool.ps1 -Action NewUser -UserName dabenova
+tool.ps1: account 'dabenova' created
+PS C:\lab\scripts> .\tool.ps1 -Action Check -UserName dabenova
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/25/2026 10:29:13 PM
+Password expires             2/5/2027 10:29:13 PM
+Password changeable          12/25/2026 10:29:13 PM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+
+PS C:\lab\scripts> .\tool.ps1 -Action NewUser -UserName dabenova; $LASTEXITCODE
+tool.ps1: account 'dabenova' already exists - nothing changed
+3
+PS C:\lab\scripts> ([ADSI]"WinNT://$env:COMPUTERNAME/dabenova,user").PasswordExpired
+1
+PS C:\lab\scripts> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261225222929
+**********************
