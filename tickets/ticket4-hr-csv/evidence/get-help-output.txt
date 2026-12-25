@@ -1,0 +1,72 @@
+﻿This file proves that Get-Help works on the script.
+
+ИМЯ
+    C:\Users\asus\Documents\osarch-amangeldi\tickets\ticket4-hr-csv\Build-S
+    taffReport.ps1
+    
+ОПИСАНИЕ
+    Cleans the HR staff export and builds a report by department.
+    
+    
+СИНТАКСИС
+    C:\Users\asus\Documents\osarch-amangeldi\tickets\ticket4-hr-csv\Build-S
+    taffReport.ps1 [-InputPath] <String> [-OutputDir] <String> [<CommonPara
+    meters>]
+    
+    
+ОПИСАНИЕ
+    Removes duplicates by email, normalises names, department names and dat
+    es,
+    flags records with empty required fields or impossible dates.
+    Flagged rows stay in the output with Status = CHECK, they are never dro
+    pped.
+    
+
+ПАРАМЕТРЫ
+    -InputPath <String>
+        Path to the source CSV (UTF-8).
+        
+        Требуется?                   true
+        Позиция?                     1
+        Значение по умолчанию                
+        Принимать входные данные конвейера?false
+        Принимать подстановочные знаки?false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html. Created if mis
+        sing.
+        
+        Требуется?                   true
+        Позиция?                     2
+        Значение по умолчанию                
+        Принимать входные данные конвейера?false
+        Принимать подстановочные знаки?false
+        
+    <CommonParameters>
+        Этот командлет поддерживает общие параметры: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable и OutVariable. Дополнительные сведения 
+    см. в статье 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=1132
+    16). 
+    
+ВХОДНЫЕ ДАННЫЕ
+    
+ВЫХОДНЫЕ ДАННЫЕ
+    
+    -------------------------- ПРИМЕР 1 --------------------------
+    
+    PS C:\>.\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -Output
+    Dir .\output
+    
+    
+    
+    
+    
+    
+    
+ССЫЛКИ ПО ТЕМЕ
+
+
+
+
