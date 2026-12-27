@@ -3,7 +3,8 @@
 Cleans the HR staff export and builds a report by department.
 .DESCRIPTION
 Removes duplicates by email, normalises names, department names and dates,
-flags records with empty required fields or impossible dates.
+flags records with empty required fields, impossible dates or bad salaries.
+Stops with exit code 1 if the file is missing, empty or has missing columns.
 Flagged rows stay in the output with Status = CHECK, they are never dropped.
 .PARAMETER InputPath
 Path to the source CSV (UTF-8).
@@ -55,8 +56,26 @@ function Format-Date([string]$Text) {
     if ($ok) { $date.ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture) } else { '' }
 }
 
+# 3710000 -> "3 710 000"
+function Format-Money($Number) {
+    ([long]$Number).ToString('#,0', [Globalization.CultureInfo]::InvariantCulture).Replace(',', ' ')
+}
+
 $known = 'IT', 'HR', 'Finance', 'Operations', 'Sales'
 $raw = @(Import-Csv -LiteralPath $InputPath -Encoding UTF8)
+
+# Stop if the file is empty or a column is missing
+if ($raw.Count -eq 0) {
+    Write-Host "ERROR: The input file has no rows: $InputPath"
+    exit 1
+}
+$required = 'EmployeeID', 'FullName', 'Email', 'Department', 'Position', 'HireDate', 'Salary'
+$missing = @($required | Where-Object { $_ -notin $raw[0].PSObject.Properties.Name })
+if ($missing) {
+    Write-Host "ERROR: Missing columns: $($missing -join ', '). Check the column names and that the separator is a comma."
+    exit 1
+}
+
 $seen = @{}
 $duplicates = 0
 
@@ -68,6 +87,7 @@ $clean = foreach ($row in $raw) {
     $name = Format-Name $row.FullName
     $dept = Format-Department $row.Department
     $date = Format-Date $row.HireDate
+    $salary = "$($row.Salary)".Trim()
 
     $issues = @()
     if (-not $name)  { $issues += 'name is empty' }
@@ -75,6 +95,8 @@ $clean = foreach ($row in $raw) {
     if (-not $dept)  { $issues += 'department is empty' }
     elseif ($dept -notin $known) { $issues += "unknown department '$dept'" }
     if (-not $date)  { $issues += "bad hire date '$($row.HireDate)'" }
+    if ($salary -notmatch '^\d+$') { $issues += "bad salary '$salary'" }
+    if ($email -like 'test@*') { $issues += 'looks like a test record' }
 
     [pscustomobject]@{
         EmployeeID = $row.EmployeeID
@@ -83,7 +105,7 @@ $clean = foreach ($row in $raw) {
         Department = $dept
         Position   = "$($row.Position)".Trim()
         HireDate   = $date
-        Salary     = $row.Salary
+        Salary     = $salary
         Status     = if ($issues) { 'CHECK' } else { 'OK' }
         Issue      = $issues -join '; '
     }
@@ -99,15 +121,22 @@ $htmlPath = Join-Path $outDir 'staff-report.html'
 
 # HTML report: totals first, then one table per department, then rows to check
 $css = '<meta charset="utf-8"><title>Staff report</title><style>body{font-family:Segoe UI,Arial;margin:30px}table{border-collapse:collapse;margin-bottom:25px}th,td{border:1px solid #ccc;padding:5px 10px;text-align:left}th{background:#eee}</style>'
-$groups = $clean | Where-Object Status -eq 'OK' | Group-Object Department
+$ok = @($clean | Where-Object Status -eq 'OK')
+$groups = @($ok | Group-Object Department)
 $body = @('<h1>Staff report by department</h1>')
-$body += $groups | ForEach-Object {
+$totals = @(foreach ($g in $groups) {
     [pscustomobject]@{
-        Department  = $_.Name
-        Employees   = $_.Count
-        TotalSalary = ($_.Group | Measure-Object Salary -Sum).Sum
+        Department  = $g.Name
+        Employees   = $g.Count
+        TotalSalary = Format-Money ($g.Group | Measure-Object Salary -Sum).Sum
     }
-} | ConvertTo-Html -Fragment
+})
+$totals += [pscustomobject]@{
+    Department  = 'TOTAL'
+    Employees   = $ok.Count
+    TotalSalary = Format-Money ($ok | Measure-Object Salary -Sum).Sum
+}
+$body += $totals | ConvertTo-Html -Fragment
 foreach ($g in $groups) {
     $body += "<h2>$($g.Name) ($($g.Count))</h2>"
     $body += $g.Group | Select-Object EmployeeID, FullName, Email, Position, HireDate, Salary | ConvertTo-Html -Fragment

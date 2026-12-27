@@ -17,7 +17,10 @@
 ОПИСАНИЕ
     Removes duplicates by email, normalises names, department names and dat
     es,
-    flags records with empty required fields or impossible dates.
+    flags records with empty required fields, impossible dates or bad salar
+    ies.
+    Stops with exit code 1 if the file is missing, empty or has missing col
+    umns.
     Flagged rows stay in the output with Status = CHECK, they are never dro
     pped.
     

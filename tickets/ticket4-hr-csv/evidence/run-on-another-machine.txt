@@ -1,0 +1,6 @@
+﻿PROVES: Build-StaffReport.ps1 runs on a computer that is not the author's, run by another person from her README. Machine: DESKTOP-5UHTR3O | User: student | PowerShell 5.1.26100.9457 | Culture: en-US | 12/26/2026 12:13:36
+Rows in:              47
+Duplicates removed:   5
+Flagged for checking: 4
+Rows out:             42
+Saved: staff-clean.csv, staff-report.html

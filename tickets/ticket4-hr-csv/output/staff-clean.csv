@@ -7,7 +7,7 @@
 "1035","Марат Исаев","m.issayev@company.kz","Finance","Tax Specialist","2018-01-29","510000","OK",""
 "1010","Нұрсұлтан Ермеков","n.yermekov@company.kz","Finance","Chief Accountant","2017-10-10","720000","OK",""
 "1009","Сергей Петров","s.petrov@company.kz","Finance","Financial Analyst","2019-02-28","560000","OK",""
-"1042","Тест Тестов","test@company.kz","Finance","Accountant","","400000","CHECK","bad hire date '31.02.2023'"
+"1042","Тест Тестов","test@company.kz","Finance","Accountant","","400000","CHECK","bad hire date '31.02.2023'; looks like a test record"
 "1006","Алия Бекова","a.bekova@company.kz","HR","Recruiter","2023-01-15","380000","OK",""
 "1033","Ләззат Сәрсенова","l.sarsenova@company.kz","HR","Payroll Officer","2022-09-05","400000","OK",""
 "1021","Мадина Ахметжанова","m.akhmetzhanova@company.kz","HR","Training Coordinator","2021-05-17","390000","OK",""
