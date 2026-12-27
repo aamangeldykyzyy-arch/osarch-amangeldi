@@ -44,8 +44,9 @@ Repository: `osarch-amangeldi`
 | Lab 6 | Claude | Step-by-step help with the three tools and the memory pressure test; explaining the memory numbers and the OOM / Event 2004 logs |
 | Ticket 2 | Claude | Help with working out the load and bottleneck for each of the four roles; finding vendors that deliver to Kazakhstan; checking the budget arithmetic; help with README and builds.md wording |
 | Lab 8 | Claude | Hints on which commands to use on the levels where I was stuck, and explaining how they work so I could write the reasoning myself|
-| Ticket 3 | Claude | Writing the script that introduced a random network fault; step-by-step help with the diagnosis and explaining the output; turning my outputs into the transcript tables|
-| Labs 11 + 12 | Claude | Writing the code of tool.sh and tool.ps1 in small parts and explaining each part; step-by-step help with running, recording and scheduling; help with README wording |
-| Ticket 4 | Claude | Writing the code of Build-StaffReport.ps1 in three parts and explaining it; finding the problems in the CSV; drafting the README |
+| Ticket 3 | Claude | Script for the random network fault; help with the diagnosis and the transcript tables |
+| Labs 11 + 12 | Claude | Code drafts for tool.sh and tool.ps1, explanations |
+| Ticket 4 | Claude | Code drafts for the script, explanations, README draft |
+ 
 
 All commands were run by me on my own machine, and all evidence files are my own output.
